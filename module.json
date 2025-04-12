@@ -1,0 +1,58 @@
+{
+  "id": "cest-sit-bon",
+  "title": "C'est Sit Bon",
+  "description": "A module for the dnd5e system to handle some simple situational bonuses better.",
+  "version": "AUTOMATIC",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "Zhell",
+      "url": "https://github.com/krbz999",
+      "discord": "zhell9201",
+      "ko-fi": "https://ko-fi.com/zhell",
+      "patreon": "https://patreon.com/zhell"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e"
+      }
+    ]
+  },
+  "esmodules": [
+    "main.mjs"
+  ],
+  "styles": [
+    "styles/module.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "url": "https://github.com/krbz999/cest-sit-bon",
+  "manifest": "https://github.com/krbz999/cest-sit-bon/releases/latest/download/module.json",
+  "download": "AUTOMATIC",
+  "license": "LICENSE.txt",
+  "changelog": "CHANGELOG.md",
+  "flags": {
+    "hotReload": {
+      "extensions": [
+        "css",
+        "hbs",
+        "json"
+      ],
+      "paths": [
+        "lang",
+        "styles",
+        "templates"
+      ]
+    }
+  }
+}
