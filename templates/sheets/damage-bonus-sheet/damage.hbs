@@ -1,0 +1,12 @@
+<fieldset>
+  <legend>{{localize "CESTSITBON.DAMAGE.SHEET.damage"}}</legend>
+  {{formGroup custom.enabled.field value=custom.enabled.value}}
+  {{#if custom.enabled.value}}
+  {{formGroup custom.formula.field value=custom.formula.value}}
+  {{else}}
+  {{formGroup number.field value=number.value}}
+  {{formGroup denomination.field value=denomination.value}}
+  {{formGroup bonus.field value=bonus.value}}
+  {{/if}}
+  {{formGroup types.field value=types.value options=types.options}}
+</fieldset>

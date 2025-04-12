@@ -1,0 +1,14 @@
+<fieldset>
+  <legend>{{localize "CESTSITBON.DAMAGE.SHEET.identity"}}</legend>
+  {{formGroup name.field value=name.value placeholder=name.placeholder}}
+  <p>You can drop items here to assign specific items that this should apply to.</p>
+  {{#each items}}
+  <div class="form-group" data-item-id="{{itemId}}">
+    <label>{{label}}</label>
+    <div class="form-fields">
+      {{formInput field value=activityIds name=name options=options}}
+      <button type="button" data-action="deleteItem" class="icon fa-solid fa-trash"></button>
+    </div>
+  </div>
+  {{/each}}
+</fieldset>

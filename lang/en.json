@@ -1,1 +1,43 @@
-{}
+{
+  "CESTSITBON": {
+    "FIELDS": {
+      "name": {
+        "label": "Name"
+      }
+    },
+    "DAMAGE": {
+      "defaultName": "Damage Bonus",
+      "FIELDS": {
+        "damage": {
+          "number": {
+            "label": "Number"
+          },
+          "denomination": {
+            "label": "Denomination"
+          },
+          "bonus": {
+            "label": "Bonus"
+          },
+          "custom": {
+            "enabled": {
+              "label": "Custom",
+              "hint": "Use a custom formula instead of die number and denomination."
+            },
+            "formula": {
+              "label": "Formula"
+            }
+          },
+          "types": {
+            "label": "Damage Types"
+          }
+        }
+      },
+      "SHEET": {
+        "unknownItem": "Unknown Item",
+        "title": "Damage Bonus: {name}",
+        "identity": "Identity",
+        "damage": "Damage"
+      }
+    }
+  }
+}

@@ -23,7 +23,9 @@ Hooks.once("init", () => {});
 
 /* -------------------------------------------------- */
 
-Hooks.once("i18nInit", () => {});
+Hooks.once("i18nInit", () => {
+  foundry.helpers.Localization.localizeDataModel(data.DamageBonus);
+});
 
 /* -------------------------------------------------- */
 
@@ -32,3 +34,8 @@ Hooks.once("setup", () => {});
 /* -------------------------------------------------- */
 
 Hooks.once("ready", () => {});
+
+/* -------------------------------------------------- */
+
+Hooks.on("dnd5e.prepareLeveledSlots", helpers.hooks.prepareCollection);
+Hooks.on("dnd5e.preRollDamage", helpers.hooks.rollDamage);
