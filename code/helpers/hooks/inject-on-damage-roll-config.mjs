@@ -1,31 +1,30 @@
-export default (dialog, element) => {
+export default async (dialog, element) => {
   const activity = dialog.config.subject;
-  if (!activity || element.querySelector("FIELDSET[data-cestsitbon]")) return;
+  if (!activity) return;
 
-  const fieldset = document.createElement("FIELDSET");
-  fieldset.setAttribute("data-cestsitbon", "");
-  fieldset.insertAdjacentHTML("beforeend", "<legend>C'est Sit Bon</legend>");
-
+  const context = { damages: [] };
   for (const item of activity.item.actor.items) {
     const damages = item.system.activities?.getByType("damage") ?? [];
+    if (!damages.length) continue;
     for (const damage of damages) {
-      fieldset.insertAdjacentHTML("beforeend", `
-        <div class="form-group" data-activity-uuid="${damage.uuid}">
-          <label>${damage.name}</label>
-          <div class="form-fields">
-            <button type="button" data-action="useActivity" class="icon fa-solid fa-explosion"></button>
-          </div>
-        </div>`,
-      );
+      context.damages.push({
+        uuid: damage.uuid,
+        name: damage.name,
+        itemUuid: item.uuid,
+      });
     }
   }
-
-  if (fieldset.children.length > 1) {
-    fieldset.querySelectorAll("[data-action=useActivity]").forEach(button =>
-      button.addEventListener("click", onClickButton.bind(dialog)),
-    );
-    element.querySelector("fieldset:last-of-type").insertAdjacentElement("beforebegin", fieldset);
-  }
+  if (!context.damages.length) return;
+  const htmlString = await foundry.applications.handlebars.renderTemplate(
+    "modules/cest-sit-bon/templates/optional-bonuses.hbs",
+    context,
+  );
+  const html = foundry.utils.parseHTML(htmlString);
+  if (element.querySelector("FIELDSET[data-cestsitbon]")) return;
+  html.querySelectorAll("[data-action=useActivity]").forEach(button =>
+    button.addEventListener("click", onClickButton.bind(dialog)),
+  );
+  element.querySelector("fieldset:last-of-type").insertAdjacentElement("beforebegin", html);
 };
 
 /* -------------------------------------------------- */
@@ -41,10 +40,15 @@ async function onClickButton(event) {
   const activity = await fromUuid(uuid);
 
   const use = await activity.use({ legacy: false, subsequentActions: false });
-  if (!use?.message) return button.disabled = false;
-  const { scaling, activity: { id: actId } = {} } = use.message.flags.dnd5e;
-  const config = activity.item.clone({ "flags.dnd5e.scaling": scaling }, { keepId: true })
-    .system.activities.get(actId)
+
+  if (!use?.message) {
+    button.disabled = false;
+    return;
+  }
+
+  const config = activity
+    .item.clone({ "flags.dnd5e.scaling": use.message.getFlag("dnd5e", "scaling") }, { keepId: true })
+    .system.activities.get(use.message.getFlag("dnd5e", "activity.id"))
     .getDamageConfig();
 
   this.config.rolls.push(...config.rolls);

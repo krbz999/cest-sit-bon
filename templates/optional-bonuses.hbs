@@ -1,0 +1,11 @@
+<fieldset data-cestsitbon>
+  <legend>C'est Sit Bon</legend>
+  {{#each damages}}
+  <div class="form-group" data-activity-uuid="{{uuid}}">
+    <label>{{{dnd5e-linkForUuid itemUuid}}} ({{name}})</label>
+    <div class="form-fields">
+      <button type="button" data-action="useActivity" class="icon fa-solid fa-explosion"></button>
+    </div>
+  </div>
+  {{/each}}
+</fieldset>
