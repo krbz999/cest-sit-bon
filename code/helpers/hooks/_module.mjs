@@ -1,2 +1,1 @@
-export { default as prepareCollection } from "./prepare-collection.mjs";
-export { default as rollDamage } from "./roll-damage.mjs";
+export { default as injectOnDamageRollConfig } from "./inject-on-damage-roll-config.mjs";
