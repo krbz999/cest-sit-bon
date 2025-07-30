@@ -5,13 +5,16 @@ export default async (dialog, element) => {
   const context = { damages: [] };
   for (const item of activity.item.actor.items) {
     const damages = item.system.activities?.getByType("damage") ?? [];
-    if (!damages.length) continue;
+    const assigned = item.getFlag(cestsitbon.id, "activities") ?? [];
+    if (!damages.length || !assigned.length) continue;
     for (const damage of damages) {
-      context.damages.push({
-        uuid: damage.uuid,
-        name: damage.name,
-        itemUuid: item.uuid,
-      });
+      if (assigned.includes(damage.id)) {
+        context.damages.push({
+          uuid: damage.uuid,
+          name: damage.name,
+          itemUuid: item.uuid,
+        });
+      }
     }
   }
   if (!context.damages.length) return;

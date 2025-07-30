@@ -1,1 +1,6 @@
-{}
+{
+  "CESTSITBON": {
+    "SituationalBonuses": "Situational Bonuses",
+    "SituationalBonusHint": "Configure which damage activities can be chosen to add on top when rolling damage using any item."
+  }
+}

@@ -24,3 +24,7 @@ Hooks.once("ready", () => {});
 /* -------------------------------------------------- */
 
 Hooks.on("renderDamageRollConfigurationDialog", helpers.hooks.injectOnDamageRollConfig);
+
+/* -------------------------------------------------- */
+
+Hooks.on("renderItemSheet5e", helpers.hooks.injectOnItemSheet);
