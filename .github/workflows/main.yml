@@ -48,7 +48,7 @@ jobs:
       # Run build scripts
       - name: Build All
         run: |
-          npm run db:pack
+          # npm run db:pack
           npm run build
           mv --force public/main.mjs main.mjs
 
